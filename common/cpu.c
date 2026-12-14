@@ -516,6 +516,8 @@ int x264_cpu_num_processors( void )
     // Android NDK does not expose sched_getaffinity
     return sysconf( _SC_NPROCESSORS_CONF );
 #else
+//Start of 3ds branch modification.
+#if 0
     cpu_set_t p_aff;
     memset( &p_aff, 0, sizeof(p_aff) );
     if( sched_getaffinity( 0, sizeof(p_aff), &p_aff ) )
@@ -528,6 +530,10 @@ int x264_cpu_num_processors( void )
         np += (((uint8_t *)&p_aff)[bit / 8] >> (bit % 8)) & 1;
     return np;
 #endif
+#endif
+    //3DS doesn't have sched_getaffinity.
+    return sysconf( _SC_NPROCESSORS_CONF );
+//End of 3ds branch modification.
 #endif
 
 #elif SYS_BEOS
